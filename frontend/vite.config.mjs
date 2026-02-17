@@ -15,6 +15,7 @@ const apiBaseUrl = process.env.VITE_API_URL || '/api';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  base: '/fitai/',
   plugins: [
     VueRouter(),
     Vue({
@@ -48,7 +49,7 @@ export default defineConfig({
       'unplugin-vue-router/data-loaders/basic',
     ],
   },
-  define: { 
+  define: {
     'process.env': {},
     // CORRECCIÓN CLAVE: Sobrescribir forzadamente el valor de VITE_API_URL.
     // JSON.stringify es necesario porque Vite realiza una sustitución literal de cadenas.
@@ -71,5 +72,17 @@ export default defineConfig({
   server: {
     port: 3000,
     host: true,
+    proxy: {
+      // Redirige las peticiones /api al servidor Express en el puerto 9000
+      '/api': {
+        target: 'http://localhost:9000',
+        changeOrigin: true, // Necesario para vhosts
+      },
+      // Redirige las peticiones /ws al servidor de WebSockets en el puerto 8082
+      '/ws': {
+        target: 'ws://localhost:8082',
+        ws: true, // ¡Esta línea es crucial para que funcionen los WebSockets!
+      }
+    }
   },
 })

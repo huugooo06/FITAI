@@ -144,4 +144,13 @@ Metodologia **Agile/Kanban**, enfocada en entrega contínua.
 | Fase               | Descripció                                         | Freqüència        |
 | ------------------ | -------------------------------------------------- | ----------------- |
 | **Sprints**        | Blocs curts de desenvolupament amb objectius clars | Setmanal          |
-| **Planificació**   | Definició d’objectius i tasques                    | Inici de setmana  |
+
+---
+
+## 🛠️ **Technology Stack**
+- **Docker**
+- **Vue.js**
+- **Vuetify**
+- **Node.js**
+- **WebSockets**
+
